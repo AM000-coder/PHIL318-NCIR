@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nested Cages: The Architecture of Love and Constraint</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <style>
+    :root {
+      --bg-parchment: #faf7f2;
+      --bg-card: #ffffff;
+      --ink-primary: #1e1b18;
+      --ink-secondary: #575049;
+      --crimson: #8b2635;
+      --philia-blue: #2b4c7e;
+      --gold: #b88b26;
+      --border-warm: #e5ddd0;
+    }
+    body {
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    .serif-title {
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+    body.presentation-mode {
+      font-size: 1.12rem;
+    }
+    body.presentation-mode .pres-text-lg {
+      font-size: 1.25rem;
+    }
+    .tab-btn.active {
+      background-color: var(--crimson);
+      color: #ffffff;
+      border-color: var(--crimson);
+    }
+    .stage-btn.active {
+      background-color: var(--philia-blue);
+      color: #ffffff;
+      border-color: var(--philia-blue);
+    }
+    .preset-btn:hover {
+      border-color: var(--crimson);
+      background-color: #fdf8f6;
+    }
+    input[type="range"] {
+      accent-color: var(--crimson);
+    }
+    .canvas-frame {
+      background: radial-gradient(circle at 50% 45%, #fffefb 0%, #f4efe6 100%);
+      border: 1px solid var(--border-warm);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-[#faf7f2]/95 backdrop-blur border-b border-[#e5ddd0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-[#8b2635] text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+          NC
+        </div>
+        <div>
+          <h1 class="serif-title text-lg sm:text-xl font-bold tracking-tight text-[#1e1b18]">
+            Nested Cages <span class="hidden md:inline font-normal text-[#575049]">| The Architecture of Love and Constraint</span>
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Primary Navigation">
+        <button id="nav-intro" onclick="switchPage('intro')" class="tab-btn active px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[#e5ddd0] transition">
+          1. Concepts &amp; Laws
+        </button>
+        <button id="nav-method" onclick="switchPage('method')" class="tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[#e5ddd0] transition">
+          2. Methodology &amp; Sources
+        </button>
+        <button id="nav-case" onclick="switchPage('case')" class="tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[#e5ddd0] transition">
+          3. Dangerous Beauty Case
+        </button>
+        <button id="nav-sim" onclick="switchPage('sim')" class="tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[#e5ddd0] transition">
+          4. Interactive Simulator
+        </button>
+        <button id="btn-pres" onclick="togglePresentationMode()" class="ml-1 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[#b88b26] text-[#8a6510] bg-[#fbf5e6] hover:bg-[#f6ebd0] transition">
+          Presentation Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- PAGE 1: INTRO -->
+    <section id="page-intro" class="space-y-8">
+      <div class="bg-white rounded-2xl border border-[#e5ddd0] p-6 sm:p-10 shadow-sm">
+        <div class="max-w-4xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fbf5e6] border border-[#e7d6a8] text-[#8a6510] text-xs font-semibold tracking-wide uppercase">
+            Theoretical Origin · Dangerous Beauty (1998)
+          </div>
+          <h2 class="serif-title text-2xl sm:text-4xl font-bold text-[#1e1b18] leading-snug">
+            &ldquo;I&rsquo;m just in a bigger cage.&rdquo;
+          </h2>
+          <p class="pres-text-lg text-[#575049]">
+            In sixteenth-century Venice, Veronica Franco uses her wit, poetic talent, and bodily autonomy to rise as an <em>honest courtesan</em>&mdash;even persuading King Henry III of France to dispatch military aid to defend the Republic. Yet when war erupts and Venetian noblemen depart for the front, Veronica acts as an informal intelligence conduit, informing aristocratic wives of their husbands&rsquo; fates. In a pivotal exchange with her childhood friend Beatrice Venier&mdash;now trapped in a loveless patrician marriage&mdash;Beatrice envies Veronica&rsquo;s apparent liberty and laments her own confinement. Veronica replies that she, too, is simply <strong class="text-[#8b2635]">&ldquo;in a bigger cage,&rdquo;</strong> while across the city, street prostitutes endure far smaller, unprotected iron enclosures.
+          </p>
+          <p class="pres-text-lg text-[#575049]">
+            While the film centers on gender inequality, that scene exposes a broader philosophical and sociological truth: <strong class="text-[#1e1b18]">from kings to courtesans, every individual inhabits a distinct structural enclosure.</strong> If a cage represents constrained freedom, then <strong class="text-[#2b4c7e]">a cage&rsquo;s perimeter marks the exact boundary of an individual&rsquo;s capacity to enact their own will</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-[#e5ddd0] p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2 text-[#2b4c7e] font-bold text-lg">
+            <span class="w-3 h-3 rounded-full bg-[#2b4c7e]"></span>
+            Macro Laws: Philia &amp; Social Structure
+          </div>
+          <p class="text-sm text-[#575049]">
+            Structural forces that determine a cage&rsquo;s <strong>outer perimeter and legal legitimacy</strong>. Individuals are never atomized; they are embedded within class hierarchies, gender norms, legal institutions, and resource networks:
+          </p>
+          <ul class="space-y-2.5 text-sm text-[#1e1b18]">
+            <li><strong>Aristotle (Unequal Friendship):</strong> When power and social standing are asymmetric, <em>philia</em> is distributed proportionally; patronage from above routinely requires deference of will from below.</li>
+            <li><strong>Brook Sadler (Marriage as Social Construction):</strong> Marriage and intimate institutions are not purely private affections; they are social apparatuses that reproduce gendered power asymmetries and domestic containment.</li>
+            <li><strong>Alison Toop (Systemic Vulnerability):</strong> Intimate relationships grant partners high epistemic privilege; without legal safeguards, deep intimate knowledge turns into systemic vulnerability to exploitation.</li>
+            <li><strong>Social Capital &amp; Resource Dependence:</strong> Whoever controls non-substitutable economic, political, or reputational capital holds the leverage to draw the walls of another&rsquo;s cage.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#e5ddd0] p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2 text-[#8b2635] font-bold text-lg">
+            <span class="w-3 h-3 rounded-full bg-[#8b2635]"></span>
+            Micro Laws: Eros &amp; Desire Psychology
+          </div>
+          <p class="text-sm text-[#575049]">
+            Psychological and erotic mechanisms that govern a cage&rsquo;s <strong>elasticity, adhesion, and difficulty of exit</strong>. Even when external locks open, micro-level desire and trauma reconstruct internal boundaries:
+          </p>
+          <ul class="space-y-2.5 text-sm text-[#1e1b18]">
+            <li><strong>Plato&rsquo;s <em>Symposium</em> (Lack &amp; Pursuit):</strong> <em>Eros</em> is born of lack (<em>Penia</em>); individuals willingly enter another&rsquo;s gravitational field in pursuit of what they feel they lack.</li>
+            <li><strong>Neil Delaney (Properties Theory of Desire):</strong> Lovers want to be desired for properties central to their self-conception; being desired solely as an instrument or status marker renders the cage objectifying.</li>
+            <li><strong>Fromm / Christopher Bennett (Expression vs. Weapon):</strong> Sexuality can serve as an expressive act of union and mutual recognition, or degrade into a weapon of control, humiliation, and defense.</li>
+            <li><strong>Jennifer Ryan Lockhart (Normative Potency of Exclusivity):</strong> Sexual exclusivity carries distinct normative force&mdash;capable of building a shared shelter or hardening into jealous possession.</li>
+            <li><strong>Attachment Theory, Path Dependence &amp; Shame:</strong> Anxious or fearful attachment and historical sunk costs keep individuals orbiting old cages even after objective conditions shift.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="switchPage('method')" class="px-5 py-2.5 rounded-lg bg-[#8b2635] text-white text-sm font-medium hover:bg-[#731e2a] transition">
+          Next: Weight Model &amp; Cited Sources &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: METHODOLOGY, WEIGHTS & DIRECT CITATIONS -->
+    <section id="page-method" class="hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-[#e5ddd0] p-6 sm:p-8 shadow-sm space-y-4">
+        <h2 class="serif-title text-2xl font-bold text-[#1e1b18]">Nested Geometry: How Cages Interact</h2>
+        <p class="pres-text-lg text-[#575049]">
+          This tool adopts a <strong>cross-sectional projection</strong> to map boundaries of agency. Rather than rendering decorative bars, we isolate the outermost perimeter line to express three quantitative dimensions:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-[#faf7f2] border border-[#e5ddd0]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#2b4c7e]">Dimension 01</div>
+            <div class="text-lg font-bold mt-1">Cage Size (0&ndash;100)</div>
+            <p class="text-xs text-[#575049] mt-1.5">
+              Measures an individual&rsquo;s <strong>absolute space to enact their will</strong>. Weighted by social class, economic autonomy, legal standing, and mainstream status, minus losses from dependence and control friction.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#faf7f2] border border-[#e5ddd0]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#8b2635]">Dimension 02</div>
+            <div class="text-lg font-bold mt-1">Nesting Depth (0&ndash;100)</div>
+            <p class="text-xs text-[#575049] mt-1.5">
+              Measures how deeply a cage is <strong>enveloped by or interlocked with another&rsquo;s enclosure</strong>. High economic dependence, insecure attachment, and strong control desire pull cages into concentric or overlapping containment.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#faf7f2] border border-[#e5ddd0]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#8a6510]">Dimension 03</div>
+            <div class="text-lg font-bold mt-1">Cage Material (Constraint Type)</div>
+            <p class="text-xs text-[#575049] mt-1.5">
+              Classifies the <strong>texture and permeability of constraint</strong>: Gilded Privilege (high status, reputational fragility), Bronze Contract (legalized asymmetry), Normative Glass (invisible moral gaze), and Survival Iron (deprivation and precarity).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weight Table -->
+      <div class="bg-white rounded-2xl border border-[#e5ddd0] p-6 sm:p-8 shadow-sm space-y-4 overflow-x-auto">
+        <h3 class="serif-title text-xl font-bold">Quantitative Scoring Model &amp; Variable Weights</h3>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-[#e5ddd0] text-[#575049]">
+              <th class="py-2.5 pr-4">Dimension / Theoretical Anchor</th>
+              <th class="py-2.5 pr-4">Input Variable</th>
+              <th class="py-2.5 pr-4">Effect on Cage Size</th>
+              <th class="py-2.5">Effect on Nesting Depth</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#efe9df]">
+            <tr>
+              <td class="py-2.5 pr-4 font-medium">Class &amp; Social Capital (Sociology)</td>
+              <td class="py-2.5 pr-4">Social Class (0&ndash;100) / Mainstream Group</td>
+              <td class="py-2.5 pr-4 text-[#2b4c7e] font-semibold">+42% / +10 pts</td>
+              <td class="py-2.5 text-[#575049]">Buffers external absorption</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium">Legal Standing &amp; Construction (Sadler / Toop)</td>
+              <td class="py-2.5 pr-4">Legal Status (Full / Contract / Margin / None)</td>
+              <td class="py-2.5 pr-4 text-[#2b4c7e] font-semibold">0 to +25 pts</td>
+              <td class="py-2.5 text-[#8b2635] font-semibold">+0 to +15 pts (vulnerability spike when absent)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium">Resource Dependence (Pfeffer &amp; Salancik)</td>
+              <td class="py-2.5 pr-4">Economic Dependence (0&ndash;100)</td>
+              <td class="py-2.5 pr-4 text-[#8b2635] font-semibold">-25%</td>
+              <td class="py-2.5 text-[#8b2635] font-semibold">+35% (primary driver of one-way nesting)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium">Attachment &amp; Micro-Desire (Bowlby / Plato)</td>
+              <td class="py-2.5 pr-4">Attachment Style (Secure / Avoidant / Anxious / Fearful)</td>
+              <td class="py-2.5 pr-4 text-[#575049]">Baseline modifier</td>
+              <td class="py-2.5 text-[#8b2635] font-semibold">+5 to +28 pts (anxiety increases adhesion)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium">Exclusivity &amp; Control (Lockhart / Delaney)</td>
+              <td class="py-2.5 pr-4">Control Desire in Relationship (0&ndash;100)</td>
+              <td class="py-2.5 pr-4 text-[#575049]">-5% (self-constraining friction)</td>
+              <td class="py-2.5 text-[#8b2635] font-semibold">+25% (pulls boundaries into overlap)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-[#fbf5e6] rounded-2xl border border-[#e7d6a8] p-6 space-y-2">
+        <h4 class="font-bold text-[#8a6510]">Bidirectional Macro &amp; Micro Impact</h4>
+        <p class="text-sm text-[#575049]">
+          <strong>Macro Level:</strong> When large populations occupy small cages with high nesting depth (e.g., disenfranchised wives or unprotected sex workers), society appears orderly on the surface while running on systemic exploitation and epistemic injustice. Conversely, protective nesting between larger cages (such as enlightened patrons and marginalized artists) can generate cultural flourishing.<br />
+          <strong>Micro Level:</strong> The overlapping zone between two cages can function either as Alison Toop&rsquo;s deep caregiving and shared &ldquo;We,&rdquo; or as Erich Fromm&rsquo;s warning against possessive weaponization disguised as love.
+        </p>
+      </div>
+
+      <!-- Screened Direct Citations -->
+      <div class="bg-white rounded-2xl border border-[#e5ddd0] p-6 sm:p-8 shadow-sm space-y-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#2b4c7e]">Verified Bibliography · Screened Course &amp; Auxiliary Sources</div>
+          <h3 class="serif-title text-xl font-bold text-[#1e1b18] mt-1">Cited Literature &amp; Direct Source Links</h3>
+          <p class="text-xs text-[#575049] mt-1">
+            Only the specific passages and chapters referenced in the theoretical framework are included below; unused course texts (such as Plato&rsquo;s <em>Phaedrus</em>) are intentionally excluded.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+          <div class="space-y-3">
+            <h4 class="font-bold text-[#8b2635] uppercase text-xs tracking-wider border-b border-[#efe9df] pb-1.5">
+              Core Philosophy (Philia &amp; Eros)
+            </h4>
+            <ul class="space-y-2.5 text-[#1e1b18]">
+              <li>
+                <strong>Aristotle</strong>, <em>Nicomachean Ethics</em>, Book VIII (W. D. Ross trans.) &mdash; Proportional justice and unequal <em>philia</em>.
+                <a href="https://classics.mit.edu/Aristotle/nicomachaen.8.viii.html" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">Read full text &nearr;</a>
+              </li>
+              <li>
+                <strong>Plato</strong>, <em>Symposium</em> (Benjamin Jowett trans.) &mdash; <em>Eros</em> as lack (<em>Penia</em>) and pursuit.
+                <a href="https://classics.mit.edu/Plato/symposium.html" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">Read full text &nearr;</a>
+              </li>
+              <li>
+                <strong>Brook Sadler</strong>, &ldquo;Love and Marriage,&rdquo; in <em>The Routledge Handbook of Love in Philosophy</em>, ed. Adrienne M. Martin (2019).
+                <a href="https://www.taylorfrancis.com/chapters/edit/10.4324/9781315645209-13/love-marriage-brook-sadler" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">Chapter DOI / Publisher &nearr;</a>
+              </li>
+              <li>
+                <strong>Jennifer Ryan Lockhart</strong>, &ldquo;The Normative Potency of Sexually Exclusive Love,&rdquo; in <em>The Routledge Handbook of Love in Philosophy</em> (2019), pp. 83&ndash;92.
+                <a href="https://www.taylorfrancis.com/chapters/edit/10.4324/9781315645209-8/normative-potency-sexually-exclusive-love-jennifer-ryan-lockhart" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">Chapter DOI / Publisher &nearr;</a>
+              </li>
+              <li>
+                <strong>Alison Toop</strong>, &ldquo;Romantic Love in a Political Liberal Society,&rdquo; in <em>Philosophy of Love in the Past, Present, and Future</em>, eds. Grahle, McKeever, &amp; Saunders (2022), pp. 200&ndash;215.
+                <a href="https://doi.org/10.4324/9781003014331-17" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">DOI: 10.4324/9781003014331-17 &nearr;</a>
+              </li>
+              <li>
+                <strong>Christopher Bennett</strong>, &ldquo;Erich Fromm on Love and Union: Mysticism and Romanticism about Sexual Relations,&rdquo; in <em>Philosophy of Love in the Past, Present, and Future</em> (2022), pp. 73&ndash;86.
+                <a href="https://www.taylorfrancis.com/chapters/edit/10.4324/9781003014331-7/erich-fromm-love-union-christopher-bennett" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">Chapter DOI / Publisher &nearr;</a>
+              </li>
+              <li>
+                <strong>Neil Delaney</strong>, &ldquo;Erotic Thoughts,&rdquo; in <em>Philosophy of Love in the Past, Present, and Future</em> (2022), pp. 124&ndash;138 (building on his properties theory of romantic love).
+                <a href="https://www.taylorfrancis.com/chapters/edit/10.4324/9781003014331-11/erotic-thoughts-neil-delaney" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">Chapter DOI / Publisher &nearr;</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-bold text-[#2b4c7e] uppercase text-xs tracking-wider border-b border-[#efe9df] pb-1.5">
+              Auxiliary Social Science &amp; Psychology
+            </h4>
+            <ul class="space-y-2.5 text-[#1e1b18]">
+              <li>
+                <strong>Attachment Theory</strong> (John Bowlby &amp; Mary Ainsworth) &mdash; Internal working models of secure, anxious, and avoidant bonding.
+                <a href="https://dictionary.apa.org/attachment-theory" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">APA Dictionary Reference &nearr;</a>
+              </li>
+              <li>
+                <strong>Path Dependence</strong> (James Mahoney, &ldquo;Path Dependence in Historical Sociology,&rdquo; <em>Theory and Society</em>, 2000).
+                <a href="https://doi.org/10.1023/A:1007113830879" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">DOI: 10.1023/A:1007113830879 &nearr;</a>
+              </li>
+              <li>
+                <strong>Social &amp; Cultural Capital</strong> (Pierre Bourdieu, &ldquo;The Forms of Capital,&rdquo; 1986).
+                <a href="https://home.iitk.ac.in/~amman/soc748/bourdieu_forms_of_capital.pdf" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">Read PDF &nearr;</a>
+              </li>
+              <li>
+                <strong>Resource Dependence Theory</strong> (Jeffrey Pfeffer &amp; Gerald R. Salancik, <em>The External Control of Organizations</em>, 1978).
+                <a href="https://books.google.com/books/about/The_External_Control_of_Organizations.html?id=iZv79yE--_AC" target="_blank" rel="noopener noreferrer" class="text-[#2b4c7e] underline hover:text-[#8b2635] ml-1">Reference Record &nearr;</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="switchPage('intro')" class="px-4 py-2 rounded-lg border border-[#e5ddd0] bg-white text-sm font-medium">
+          &larr; Back to Concepts
+        </button>
+        <button onclick="switchPage('case')" class="px-5 py-2.5 rounded-lg bg-[#8b2635] text-white text-sm font-medium hover:bg-[#731e2a] transition">
+          Next: Dangerous Beauty Case Study &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: CASE STUDY (VERONICA'S TIMELINE) -->
+    <section id="page-case" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-[#e5ddd0] p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="serif-title text-2xl font-bold text-[#1e1b18]">Veronica Franco&rsquo;s Three-Stage Cross-Section Evolution</h2>
+            <p class="text-sm text-[#575049]">Select a stage along the timeline to observe how outer boundaries (cross-sections) reshape alongside identity, power, and desire.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="stage-btn-1" onclick="setCaseStage(1)" class="stage-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#e5ddd0] transition">
+              Stage 1: Pre-Courtesan
+            </button>
+            <button id="stage-btn-2" onclick="setCaseStage(2)" class="stage-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#e5ddd0] transition">
+              &#9733; Stage 2: Honest Courtesan (Core Demo)
+            </button>
+            <button id="stage-btn-3" onclick="setCaseStage(3)" class="stage-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[#e5ddd0] transition">
+              Stage 3: Post-Inquisition
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- p5.js Case Canvas -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#e5ddd0] p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#575049]">Cross-Section Projection (Bars Omitted &middot; Boundaries Only)</span>
+            <span id="case-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-[#2b4c7e]/10 text-[#2b4c7e] font-medium">Stage 1</span>
+          </div>
+          <div id="p5-case-container" class="canvas-frame rounded-xl overflow-hidden w-full flex justify-center"></div>
+          <div class="mt-3 flex flex-wrap gap-4 text-xs text-[#575049] px-1">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#8b2635] inline-block"></span> Gilded / Privileged Soft Wall</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#2b4c7e] inline-block"></span> Legal / Contractual Hard Wall</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-b-2 border-dashed border-[#575049] inline-block"></span> Normative / Stigma Dashed Wall</span>
+          </div>
+        </div>
+
+        <!-- Case Text Explanation -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#e5ddd0] p-6 shadow-sm space-y-4">
+          <div id="case-highlight-note" class="hidden p-3.5 rounded-xl bg-[#fbf5e6] border border-[#e7d6a8] text-xs sm:text-sm text-[#8a6510]">
+            <strong>Methodological Note:</strong> Stage 2 (the Honest Courtesan era) best demonstrates the complete nesting logic of this framework&mdash;simultaneously displaying the macro enclosure of King Henry III and the Venetian state, Veronica&rsquo;s gilded middle-large cage, Beatrice&rsquo;s contractual domestic cage, and the survival iron cage of street prostitutes.
+          </div>
+          <h3 id="case-title" class="serif-title text-xl font-bold text-[#1e1b18]"></h3>
+          <p id="case-desc" class="text-sm text-[#575049]"></p>
+          <div class="border-t border-[#efe9df] pt-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#8b2635]">Philosophical &amp; Social Science Mapping</div>
+            <p id="case-theory" class="text-sm text-[#1e1b18]"></p>
+          </div>
+          <div id="case-metrics" class="grid grid-cols-2 gap-3 pt-2"></div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="switchPage('method')" class="px-4 py-2 rounded-lg border border-[#e5ddd0] bg-white text-sm font-medium">
+          &larr; Back to Methodology
+        </button>
+        <button onclick="switchPage('sim')" class="px-5 py-2.5 rounded-lg bg-[#8b2635] text-white text-sm font-medium hover:bg-[#731e2a] transition">
+          Next: Live Interactive Simulator &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: INTERACTIVE SIMULATOR (UNLIMITED CHARACTERS) -->
+    <section id="page-sim" class="hidden space-y-6">
+      <!-- Top Presets Bar -->
+      <div class="bg-white rounded-2xl border border-[#e5ddd0] p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="serif-title text-xl font-bold text-[#1e1b18]">Interactive Cage Simulator</h2>
+          <p class="text-xs text-[#575049]">Add as many characters as needed (no upper cap) to generate real-time nested cross-sections and literature-grounded diagnostics:</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="loadPreset('venice')" class="preset-btn px-3 py-1.5 rounded-lg border border-[#e5ddd0] text-xs font-medium transition">
+            Venice Quartet: King &times; Veronica &times; Beatrice &times; Street Prostitute
+          </button>
+          <button onclick="loadPreset('modern')" class="preset-btn px-3 py-1.5 rounded-lg border border-[#e5ddd0] text-xs font-medium transition">
+            Modern Intimacy: Anxious Partner &times; Dominant Earner
+          </button>
+          <button onclick="loadPreset('drama')" class="preset-btn px-3 py-1.5 rounded-lg border border-[#e5ddd0] text-xs font-medium transition">
+            Narrative Archetype: Marginalized Genius &times; Patron
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Input Controls (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-[#1e1b18]">Character Roster (<span id="char-count">4</span> active &middot; Unlimited)</span>
+            <button id="btn-add-char" onclick="addCharacter()" class="px-3 py-1.5 rounded-lg bg-[#2b4c7e] text-white text-xs font-medium hover:bg-[#203a61] transition">
+              + Add Character
+            </button>
+          </div>
+          <div id="char-cards-container" class="space-y-3 max-h-[680px] overflow-y-auto pr-1"></div>
+          <div class="bg-white rounded-xl border border-[#e5ddd0] p-4 space-y-3">
+            <h3 class="text-sm font-bold">Independent Relationship Map</h3>
+            <p class="text-xs text-[#575049]">Relationships are explicit edges—not inferred from a character's attributes. Cage containment is a separate layer.</p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label>Person A<select id="edge-source" class="w-full mt-1 p-2 border rounded"></select></label>
+              <label>Person B<select id="edge-target" class="w-full mt-1 p-2 border rounded"></select></label>
+              <label>Relationship<select id="edge-type" class="w-full mt-1 p-2 border rounded">
+                <option>Philia / Friendship</option><option>Eros / Desire</option><option>Marital Contract</option><option>Kinship</option><option>Patronage</option><option>Rivalry / Tension</option><option>Institutional / Structural</option><option>User-defined</option>
+              </select></label>
+              <label>Direction<select id="edge-direction" class="w-full mt-1 p-2 border rounded">
+                <option value="a-b">A constrains B</option><option value="b-a">B constrains A</option><option value="mutual">Reciprocal / interlocking</option><option value="none">Tie, no cage effect</option>
+              </select></label>
+            </div>
+            <label class="block text-xs">Strength <span id="edge-strength-label">50</span>/100
+              <input id="edge-strength" type="range" min="0" max="100" value="50" class="w-full" oninput="document.getElementById('edge-strength-label').textContent=this.value">
+            </label>
+            <button onclick="addRelationship()" class="px-3 py-2 rounded-lg bg-[#2b4c7e] text-white text-xs">+ Add relationship</button>
+            <div id="relationship-list" class="space-y-2 text-xs"></div>
+            <hr class="border-[#e5ddd0]">
+            <h4 class="text-xs font-bold">Explicit multi-parent containment</h4>
+            <p class="text-xs text-[#575049]">A cage may sit within multiple outer cages. This does not imply the people have a direct relationship.</p>
+            <label class="block text-xs">Cage to position<select id="contain-child" onchange="renderContainmentChoices()" class="w-full mt-1 p-2 border rounded"></select></label>
+            <div id="containment-choices" class="mt-2 space-y-1"></div>
+            <div id="containment-note" class="text-xs text-[#575049] mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Right Output Visualization & Analysis (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-2xl border border-[#e5ddd0] p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#575049]">Live Cross-Section &middot; Click any cage to highlight &amp; inspect</span>
+              <span id="sim-topology-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-[#8b2635]/10 text-[#8b2635] font-semibold">
+                Multi-Layer Containment
+              </span>
+            </div>
+            <div id="p5-sim-container" class="canvas-frame rounded-xl overflow-hidden w-full flex justify-center"></div>
+          </div>
+
+          <!-- Automated Literature Analysis -->
+          <div class="bg-white rounded-2xl border border-[#e5ddd0] p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-[#efe9df] pb-3">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#8b2635]">Automated Cage Morphology Diagnosis</div>
+                <h3 id="sim-class-name" class="serif-title text-xl font-bold text-[#1e1b18] mt-0.5"></h3>
+              </div>
+              <div id="sim-score-pill" class="text-right text-xs text-[#575049]"></div>
+            </div>
+            <p id="sim-analysis-text" class="text-sm text-[#1e1b18] leading-relaxed"></p>
+            <div id="sim-individual-breakdown" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Persistent Project Note (For Live Presentation) -->
+  <footer class="mt-8 border-t border-[#e5ddd0] bg-white/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+      <div class="rounded-xl bg-[#faf7f2] border border-[#e5ddd0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#2b4c7e]">
+            Early-Stage Research Note &amp; Narrative Design Potential
+          </div>
+          <p class="text-xs sm:text-sm text-[#575049]">
+            This project is currently an early-stage theoretical prototype intended as a foundation for future academic research; its weights represent conceptual mappings rather than empirical clinical norms. Its immediate practical potential lies in <strong>narrative and dramatic development</strong>&mdash;helping novelists, screenwriters, and game designers visualize character power asymmetries, emotional vulnerabilities, and relational conflict arcs.
+          </p>
+        </div>
+        <div class="text-xs text-[#575049] shrink-0 font-mono">
+          Nested Cages v1.1 &middot; Philia &times; Eros
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // GLOBAL STATE & NAVIGATION
+    // ==========================================
+    let currentPage = 'intro';
+    let currentCaseStage = 1;
+    let selectedSimCharId = null;
+
+    const COLORS = [
+      '#8b2635', // Crimson
+      '#2b4c7e', // Philia Blue
+      '#b88b26', // Venetian Gold
+      '#2e6f5e', // Sage Green
+      '#6b4c9a', // Royal Plum
+      '#c45a28', // Terracotta
+      '#1e6b7b', // Deep Teal
+      '#5c5346'  // Warm Bronze
+    ];
+
+    function switchPage(page) {
+      currentPage = page;
+      ['intro', 'method', 'case', 'sim'].forEach(p => {
+        document.getElementById(`page-${p}`).classList.toggle('hidden', p !== page);
+        document.getElementById(`nav-${p}`).classList.toggle('active', p === page);
+      });
+      if (page === 'case' && caseP5) {
+        setTimeout(() => caseP5.redraw(), 50);
+      }
+      if (page === 'sim' && simP5) {
+        setTimeout(() => simP5.redraw(), 50);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function togglePresentationMode() {
+      document.body.classList.toggle('presentation-mode');
+      const btn = document.getElementById('btn-pres');
+      const isOn = document.body.classList.contains('presentation-mode');
+      btn.textContent = isOn ? 'Exit Presentation Mode' : 'Presentation Mode';
+    }
+
+    // ==========================================
+    // PAGE 3: CASE STUDY DATA & P5 SKETCH
+    // ==========================================
+    const CASE_STAGES = {
+      1: {
+        badge: 'Stage 1: Pre-Courtesan',
+        title: 'Stage 1: Idealism vs. Class Exclusion (Pre-Courtesan)',
+        desc: 'Born into a modest citizen family, Veronica loves the nobleman Marco Venier, yet Venetian marriage law bars her for lacking both patrician blood and a dowry. She possesses intense Eros, yet holds almost no legal bargaining power within the macro Philia structure.',
+        theory: 'As Brook Sadler argues, traditional marriage operates as a social apparatus for reproducing class boundaries and patriarchal authority. The Venier family preserves status purity through marital gates, forcing Veronica toward either impoverished dependency or the courtesan institution.',
+        highlight: false,
+        cages: [
+          { name: 'Venetian Patrician Marriage System', size: 92, x: 0, y: 0, stroke: '#2b4c7e', dash: false, labelPos: 'top' },
+          { name: 'Marco Venier (Noble Heir)', size: 64, x: -20, y: 10, stroke: '#2b4c7e', dash: false, labelPos: 'top' },
+          { name: 'Veronica (Citizen Daughter)', size: 28, x: 45, y: 25, stroke: '#8b2635', dash: true, labelPos: 'bottom' }
+        ],
+        metrics: [
+          { label: 'Veronica Cage Size', val: '28 / 100' },
+          { label: 'Constraint Material', val: 'Class Barrier + Legal Exclusion' }
+        ]
+      },
+      2: {
+        badge: '★ Stage 2: Honest Courtesan (Core Demo)',
+        title: 'Stage 2: Saving Venice & "A Bigger Cage"',
+        desc: 'As Venice\u2019s celebrated honest courtesan, Veronica commands elite patronage and persuades King Henry III of France to aid the Republic. When war empties the city of noblemen and Veronica shares news of their husbands\u2019 fates with the patrician wives, Beatrice envies her freedom\u2014prompting Veronica\u2019s famous reply that she is only in a bigger cage, while ordinary street prostitutes remain trapped in far smaller survival enclosures.',
+        theory: 'Alison Toop\u2019s systemic vulnerability is fully visible here: Veronica wields high intimate knowledge and cultural capital (expanding her cage to 66), yet lacks durable legal immunity. Simultaneously, Aristotle\u2019s unequal philia structures four concentric tiers: State/King enveloping Courtesan, Patrician Household enveloping Wife, and Poverty enclosing Street Prostitutes.',
+        highlight: true,
+        cages: [
+          { name: 'King Henry III & Venetian State Power (Macro)', size: 95, x: 0, y: 0, stroke: '#2b4c7e', dash: false, labelPos: 'top' },
+          { name: 'Veronica (Honest Courtesan \u00b7 Gilded Cage)', size: 66, x: -18, y: 8, stroke: '#b88b26', dash: false, labelPos: 'top' },
+          { name: 'Beatrice (Patrician Wife \u00b7 Contract Cage)', size: 38, x: 35, y: 18, stroke: '#2b4c7e', dash: false, labelPos: 'bottom' },
+          { name: 'Street Prostitute (Survival Iron Cage)', size: 18, x: -45, y: 38, stroke: '#575049', dash: true, labelPos: 'bottom' }
+        ],
+        metrics: [
+          { label: 'Veronica Cage Size', val: '66 / 100' },
+          { label: 'Nesting Layers', val: '4 Simultaneous Tiers' }
+        ]
+      },
+      3: {
+        badge: 'Stage 3: Post-Inquisition',
+        title: 'Stage 3: Bounded Autonomy After Acquittal',
+        desc: 'After plague and war subside, the Inquisition charges Veronica with witchcraft and former patrons retreat. She survives only through Marco\u2019s public defense and civic memory. Stripped of her glamorous courtesan stage, she nevertheless escapes lethal legal persecution.',
+        theory: 'Viewed through Christopher Bennett (on Fromm) and Neil Delaney: once instrumental political utility falls away, Veronica and Marco\u2019s bond shifts from property-based exchange toward expressive mutual recognition, though path dependence and residual stigma still leave a dashed normative perimeter.',
+        highlight: false,
+        cages: [
+          { name: 'Venetian Law & Religious Toleration Boundary', size: 84, x: 0, y: 0, stroke: '#2b4c7e', dash: true, labelPos: 'top' },
+          { name: 'Veronica & Marco Shared Space', size: 54, x: 0, y: 8, stroke: '#8b2635', dash: false, labelPos: 'bottom' }
+        ],
+        metrics: [
+          { label: 'Veronica Cage Size', val: '54 / 100' },
+          { label: 'Constraint Material', val: 'Semi-Autonomous Pact + Residual Stigma' }
+        ]
+      }
+    };
+
+    function setCaseStage(stage) {
+      currentCaseStage = stage;
+      [1, 2, 3].forEach(s => {
+        document.getElementById(`stage-btn-${s}`).classList.toggle('active', s === stage);
+      });
+      const data = CASE_STAGES[stage];
+      document.getElementById('case-badge').textContent = data.badge;
+      document.getElementById('case-title').textContent = data.title;
+      document.getElementById('case-desc').textContent = data.desc;
+      document.getElementById('case-theory').textContent = data.theory;
+      document.getElementById('case-highlight-note').classList.toggle('hidden', !data.highlight);
+      document.getElementById('case-metrics').innerHTML = data.metrics.map(m => `
+        <div class="p-3 rounded-xl bg-[#faf7f2] border border-[#e5ddd0]">
+          <div class="text-xs text-[#575049]">${m.label}</div>
+          <div class="text-sm font-bold text-[#1e1b18] mt-0.5">${m.val}</div>
+        </div>
+      `).join('');
+      if (caseP5) caseP5.redraw();
+    }
+
+    const caseSketch = (p) => {
+      p.setup = () => {
+        const w = Math.min(580, document.getElementById('p5-case-container').clientWidth || 520);
+        const canvas = p.createCanvas(w, 380);
+        canvas.parent('p5-case-container');
+        p.noLoop();
+      };
+      p.windowResized = () => {
+        const container = document.getElementById('p5-case-container');
+        if (container && container.clientWidth > 100) {
+          p.resizeCanvas(Math.min(580, container.clientWidth), 380);
+          p.redraw();
+        }
+      };
+      p.draw = () => {
+        p.clear();
+        const data = CASE_STAGES[currentCaseStage];
+        const cx = p.width / 2;
+        const cy = p.height / 2 + 10;
+        const maxDim = Math.min(p.width - 60, p.height - 70);
+
+        data.cages.forEach((c, idx) => {
+          const w = (c.size / 100) * maxDim;
+          const h = w * 0.72;
+          const x = cx + c.x * (maxDim / 300) - w / 2;
+          const y = cy + c.y * (maxDim / 300) - h / 2;
+
+          p.push();
+          p.fill(p.color(c.stroke + '10'));
+          p.stroke(c.stroke);
+          p.strokeWeight(idx === 0 ? 2 : 2.5);
+          if (c.dash) {
+            p.drawingContext.setLineDash([7, 5]);
+          } else {
+            p.drawingContext.setLineDash([]);
+          }
+          p.rect(x, y, w, h, 10);
+          p.drawingContext.setLineDash([]);
+
+          p.noStroke();
+          p.fill(c.stroke);
+          p.textSize(11);
+          p.textStyle(p.BOLD);
+          const ly = c.labelPos === 'top' ? y + 16 : y + h - 8;
+          p.text(c.name, x + 10, ly);
+          p.pop();
+        });
+      };
+    };
+
+    // ==========================================
+    // PAGE 4: INTERACTIVE SIMULATOR (UNLIMITED)
+    // ==========================================
+    let simCharacters = [];
+    let simRelationships = [];
+
+    function createDefaultChar(overrides = {}) {
+      return {
+        id: 'c_' + Math.random().toString(36).slice(2, 8),
+        name: 'New Character',
+        era: '16th-Century Venice',
+        identity: 'Freelancer / Marginalized Elite',
+        classScore: 60,
+        mainstream: true,
+        legalStatus: 'Restricted Contract',
+        econDep: 35,
+        attachment: 'Secure',
+        controlDesire: 40,
+        relationType: 'Erotic Attachment (Eros)',
+        parents: [],
+        ...overrides
+      };
+    }
+
+    function loadPreset(key) {
+      if (key === 'venice') {
+        simCharacters = [
+          createDefaultChar({
+            name: 'King Henry III / Venetian State',
+            era: '16th-Century Venice',
+            identity: 'Aristocrat / Power Holder',
+            classScore: 95,
+            mainstream: true,
+            legalStatus: 'Full Citizenship',
+            econDep: 5,
+            attachment: 'Avoidant',
+            controlDesire: 85,
+            relationType: 'Power Patronage (Philia)'
+          }),
+          createDefaultChar({
+            name: 'Veronica (Honest Courtesan)',
+            era: '16th-Century Venice',
+            identity: 'Courtesan / Marginalized Elite',
+            classScore: 68,
+            mainstream: false,
+            legalStatus: 'Legal Grey Zone',
+            econDep: 40,
+            attachment: 'Secure',
+            controlDesire: 45,
+            relationType: 'Erotic Attachment (Eros)'
+          }),
+          createDefaultChar({
+            name: 'Beatrice (Patrician Wife)',
+            era: '16th-Century Venice',
+            identity: 'Homemaker / Dependent',
+            classScore: 55,
+            mainstream: false,
+            legalStatus: 'Restricted Contract',
+            econDep: 85,
+            attachment: 'Anxious',
+            controlDesire: 25,
+            relationType: 'Marital Contract'
+          }),
+          createDefaultChar({
+            name: 'Street Prostitute',
+            era: '16th-Century Venice',
+            identity: 'Commoner / Working Class',
+            classScore: 18,
+            mainstream: false,
+            legalStatus: 'No Legal Protection',
+            econDep: 90,
+            attachment: 'Fearful-Disorganized',
+            controlDesire: 15,
+            relationType: 'Power Patronage (Philia)'
+          })
+        ];
+      } else if (key === 'modern') {
+        simCharacters = [
+          createDefaultChar({
+            name: 'Partner A (Primary Earner)',
+            era: 'Modern Urban',
+            identity: 'Aristocrat / Power Holder',
+            classScore: 82,
+            mainstream: true,
+            legalStatus: 'Full Citizenship',
+            econDep: 10,
+            attachment: 'Avoidant',
+            controlDesire: 75,
+            relationType: 'Marital Contract'
+          }),
+          createDefaultChar({
+            name: 'Partner B (High Dependence)',
+            era: 'Modern Urban',
+            identity: 'Homemaker / Dependent',
+            classScore: 48,
+            mainstream: true,
+            legalStatus: 'Full Citizenship',
+            econDep: 78,
+            attachment: 'Anxious',
+            controlDesire: 65,
+            relationType: 'Erotic Attachment (Eros)'
+          })
+        ];
+      } else if (key === 'drama') {
+        simCharacters = [
+          createDefaultChar({
+            name: 'Institutional Patron',
+            era: 'Historical / Speculative Drama',
+            identity: 'Aristocrat / Power Holder',
+            classScore: 88,
+            mainstream: true,
+            legalStatus: 'Full Citizenship',
+            econDep: 15,
+            attachment: 'Secure',
+            controlDesire: 70,
+            relationType: 'Power Patronage (Philia)'
+          }),
+          createDefaultChar({
+            name: 'Marginalized Creator',
+            era: 'Historical / Speculative Drama',
+            identity: 'Courtesan / Marginalized Elite',
+            classScore: 45,
+            mainstream: false,
+            legalStatus: 'No Legal Protection',
+            econDep: 60,
+            attachment: 'Fearful-Disorganized',
+            controlDesire: 30,
+            relationType: 'Rivalry / Tension'
+          })
+        ];
+      }
+      selectedSimCharId = simCharacters[0]?.id || null;
+      renderSimUI();
+    }
+
+    function addCharacter() {
+      simCharacters.push(createDefaultChar({ name: `Character ${simCharacters.length + 1}` }));
+      selectedSimCharId = simCharacters[simCharacters.length - 1].id;
+      renderSimUI();
+    }
+
+    function removeCharacter(id) {
+      if (simCharacters.length <= 1) return;
+      simCharacters = simCharacters.filter(c => c.id !== id);
+      simRelationships = simRelationships.filter(r => r.a !== id && r.b !== id);
+      simCharacters.forEach(c => c.parents = (c.parents || []).filter(pid => pid !== id));
+      if (selectedSimCharId === id) {
+        selectedSimCharId = simCharacters[0].id;
+      }
+      renderSimUI();
+    }
+
+    function selectCharacter(id) {
+      selectedSimCharId = id;
+      renderSimUI();
+    }
+
+    function updateCharField(id, field, value) {
+      const ch = simCharacters.find(c => c.id === id);
+      if (!ch) return;
+      ch[field] = value;
+      updateSimulationOutputs();
+    }
+
+    function renderRelationshipControls() {
+      const options=simCharacters.map(c=>`<option value="${c.id}">${c.name.replace(/</g,'&lt;')}</option>`).join('');
+      ['edge-source','edge-target','contain-child'].forEach(id=>{
+        const el=document.getElementById(id); if(!el)return;
+        const old=el.value; el.innerHTML=options; if(simCharacters.some(c=>c.id===old))el.value=old;
+      });
+      const list=document.getElementById('relationship-list');
+      list.innerHTML=simRelationships.map(r=>{
+        const a=simCharacters.find(c=>c.id===r.a)?.name||'Removed';
+        const b=simCharacters.find(c=>c.id===r.b)?.name||'Removed';
+        const dir={'a-b':'A → B constrains','b-a':'B → A constrains','mutual':'Mutual/interlocking','none':'No cage effect'}[r.direction]||r.direction;
+        return `<div class="p-2 rounded bg-[#faf7f2] border border-[#e5ddd0]">
+          <div><b>${a}</b> — ${r.type} — <b>${b}</b></div><div>${dir} · ${r.strength}/100</div>
+          <button class="underline mr-3" onclick="editRelationship('${r.id}')">Edit</button>
+          <button class="underline text-[#8b2635]" onclick="deleteRelationship('${r.id}')">Delete</button></div>`;
+      }).join('')||'<p class="text-[#575049]">No explicit interpersonal ties yet.</p>';
+      renderContainmentChoices();
+    }
+    function addRelationship() {
+      const a=document.getElementById('edge-source').value,b=document.getElementById('edge-target').value;
+      if(!a||!b||a===b){alert('Choose two different characters.');return;}
+      const row={id:'edge_'+Math.random().toString(36).slice(2,9),a,b,type:document.getElementById('edge-type').value,direction:document.getElementById('edge-direction').value,strength:+document.getElementById('edge-strength').value};
+      if(editingRelationshipId){row.id=editingRelationshipId;simRelationships=simRelationships.map(r=>r.id===row.id?row:r);editingRelationshipId=null;}
+      else simRelationships.push(row);
+      renderRelationshipControls();updateSimulationOutputs();
+    }
+    function editRelationship(id) {
+      const r=simRelationships.find(x=>x.id===id);if(!r)return;
+      editingRelationshipId=id;document.getElementById('edge-source').value=r.a;document.getElementById('edge-target').value=r.b;
+      document.getElementById('edge-type').value=r.type;document.getElementById('edge-direction').value=r.direction;
+      document.getElementById('edge-strength').value=r.strength;document.getElementById('edge-strength-label').textContent=r.strength;
+      document.querySelector('[onclick="addRelationship()"]').textContent='Save relationship';
+    }
+    function deleteRelationship(id){simRelationships=simRelationships.filter(r=>r.id!==id);renderRelationshipControls();updateSimulationOutputs();}
+    function renderContainmentChoices(){
+      const childId=document.getElementById('contain-child')?.value,child=simCharacters.find(c=>c.id===childId);
+      const box=document.getElementById('containment-choices');if(!box||!child)return;
+      box.innerHTML=simCharacters.filter(c=>c.id!==childId).map(parent=>`<label class="flex gap-2 items-center text-xs"><input type="checkbox" ${((child.parents||[]).includes(parent.id))?'checked':''} onchange="setContainment('${child.id}','${parent.id}',this.checked)"> ${parent.name}</label>`).join('');
+      const names=(child.parents||[]).map(id=>simCharacters.find(c=>c.id===id)?.name).filter(Boolean);
+      document.getElementById('containment-note').textContent=names.length?`Parent cage(s): ${names.join(' + ')}. The child occupies their shared nesting region.`:'No parent cage: this character remains structurally independent.';
+    }
+    function setContainment(childId,parentId,checked){
+      const child=simCharacters.find(c=>c.id===childId);if(!child)return;
+      let parents=new Set(child.parents||[]);checked?parents.add(parentId):parents.delete(parentId);
+      // Reject cycles in the containment graph.
+      const reaches=(from,target,seen=new Set())=>{if(from===target)return true;if(seen.has(from))return false;seen.add(from);const n=simCharacters.find(c=>c.id===from);return (n?.parents||[]).some(pid=>reaches(pid,target,seen));};
+      if(checked&&reaches(childId,parentId)){alert('This would create a containment cycle. Choose a different parent.');return;}
+      child.parents=[...parents];renderContainmentChoices();updateSimulationOutputs();
+    }
+
+    function computeCageMetrics(c) {
+      const legalBonus = {
+        'Full Citizenship': 25,
+        'Restricted Contract': 12,
+        'Legal Grey Zone': 6,
+        'No Legal Protection': 0
+      }[c.legalStatus] ?? 10;
+
+      const attNest = {
+        'Secure': 5,
+        'Avoidant': 14,
+        'Anxious': 24,
+        'Fearful-Disorganized': 28
+      }[c.attachment] ?? 10;
+
+      const mainstreamBonus = c.mainstream ? 10 : 0;
+
+      let size = Math.round(
+        c.classScore * 0.42 +
+        legalBonus +
+        mainstreamBonus -
+        c.econDep * 0.25 -
+        c.controlDesire * 0.05 +
+        12
+      );
+      size = Math.max(14, Math.min(96, size));
+
+      let nesting = Math.round(
+        c.econDep * 0.35 +
+        attNest +
+        c.controlDesire * 0.25 +
+        (25 - legalBonus) * 0.6
+      );
+      nesting = Math.max(8, Math.min(95, nesting));
+
+      let material = 'Normative Glass';
+      if (c.classScore >= 75 && c.econDep < 30) material = 'Gilded Privilege Wall';
+      else if (c.legalStatus === 'No Legal Protection' || c.econDep >= 70) material = 'Survival Iron Bars';
+      else if (c.legalStatus === 'Restricted Contract') material = 'Bronze Contract Wall';
+      else if (c.attachment === 'Secure' && c.econDep < 45) material = 'Elastic Autonomous Frame';
+
+      return { size, nesting, material };
+    }
+
+    function renderSimUI() {
+      document.getElementById('char-count').textContent = simCharacters.length;
+
+      const container = document.getElementById('char-cards-container');
+      container.innerHTML = simCharacters.map((c, idx) => {
+        const color = COLORS[idx % COLORS.length];
+        const isSel = c.id === selectedSimCharId;
+        const metrics = computeCageMetrics(c);
+        return `
+          <div class="bg-white rounded-xl border-2 ${isSel ? 'border-[#8b2635]' : 'border-[#e5ddd0]'} p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1">
+                <button type="button" onclick="selectCharacter('${c.id}')" title="Highlight cage" class="w-3.5 h-3.5 rounded-full shrink-0 ring-2 ring-offset-1 ${isSel ? 'ring-[#8b2635]' : 'ring-transparent'}" style="background:${color}"></button>
+                <input type="text" value="${c.name.replace(/"/g, '&quot;')}"
+                  onfocus="if(selectedSimCharId!=='${c.id}'){selectedSimCharId='${c.id}'; if(simP5)simP5.redraw();}"
+                  oninput="updateCharField('${c.id}', 'name', this.value)"
+                  class="font-bold text-sm text-[#1e1b18] border-b border-transparent focus:border-[#8b2635] outline-none w-full bg-transparent" />
+              </div>
+              <span class="text-[11px] font-mono text-[#575049] shrink-0">Size ${metrics.size}</span>
+              ${simCharacters.length > 1 ? `<button onclick="removeCharacter('${c.id}')" class="text-xs text-[#575049] hover:text-[#8b2635] shrink-0">Remove</button>` : ''}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <label class="space-y-1">
+                <span class="text-[#575049]">Era / Setting</span>
+                <select onchange="updateCharField('${c.id}', 'era', this.value)" class="w-full p-1.5 rounded border border-[#e5ddd0] bg-[#faf7f2]">
+                  ${['16th-Century Venice', 'Modern Urban', 'Feudal / Imperial', 'Historical / Speculative Drama'].map(opt => `<option ${c.era === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-[#575049]">Social Role</span>
+                <select onchange="updateCharField('${c.id}', 'identity', this.value)" class="w-full p-1.5 rounded border border-[#e5ddd0] bg-[#faf7f2]">
+                  ${['Aristocrat / Power Holder', 'Courtesan / Marginalized Elite', 'Homemaker / Dependent', 'Commoner / Working Class', 'Freelancer / Marginalized Elite'].map(opt => `<option ${c.identity === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-[#575049]">Legal Status</span>
+                <select onchange="updateCharField('${c.id}', 'legalStatus', this.value)" class="w-full p-1.5 rounded border border-[#e5ddd0] bg-[#faf7f2]">
+                  ${['Full Citizenship', 'Restricted Contract', 'Legal Grey Zone', 'No Legal Protection'].map(opt => `<option ${c.legalStatus === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-[#575049]">Attachment Style</span>
+                <select onchange="updateCharField('${c.id}', 'attachment', this.value)" class="w-full p-1.5 rounded border border-[#e5ddd0] bg-[#faf7f2]">
+                  ${['Secure', 'Anxious', 'Avoidant', 'Fearful-Disorganized'].map(opt => `<option ${c.attachment === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-[#575049]">Relational Tie</span>
+                <select onchange="updateCharField('${c.id}', 'relationType', this.value)" class="w-full p-1.5 rounded border border-[#e5ddd0] bg-[#faf7f2]">
+                  ${['Erotic Attachment (Eros)', 'Power Patronage (Philia)', 'Marital Contract', 'Kinship / Family', 'Rivalry / Tension'].map(opt => `<option ${c.relationType === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </label>
+              <label class="flex items-center gap-2 pt-4 cursor-pointer">
+                <input type="checkbox" ${c.mainstream ? 'checked' : ''} onchange="updateCharField('${c.id}', 'mainstream', this.checked)" class="rounded" />
+                <span class="text-[#1e1b18]">Mainstream Gender / Group</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 pt-1 text-xs">
+              <div>
+                <div class="flex justify-between text-[#575049]"><span>Social Class</span><span class="font-mono">${c.classScore}</span></div>
+                <input type="range" min="0" max="100" value="${c.classScore}" oninput="updateCharField('${c.id}', 'classScore', +this.value); this.previousElementSibling.lastElementChild.textContent=this.value" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[#575049]"><span>Economic Dependence</span><span class="font-mono">${c.econDep}</span></div>
+                <input type="range" min="0" max="100" value="${c.econDep}" oninput="updateCharField('${c.id}', 'econDep', +this.value); this.previousElementSibling.lastElementChild.textContent=this.value" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[#575049]"><span>Control Desire</span><span class="font-mono">${c.controlDesire}</span></div>
+                <input type="range" min="0" max="100" value="${c.controlDesire}" oninput="updateCharField('${c.id}', 'controlDesire', +this.value); this.previousElementSibling.lastElementChild.textContent=this.value" class="w-full" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateSimulationOutputs();
+    }
+
+    function updateSimulationOutputs() {
+      const computed = simCharacters.map((c, i) => ({
+        ...c,
+        color: COLORS[i % COLORS.length],
+        ...computeCageMetrics(c)
+      }));
+
+      const sorted = [...computed].sort((a, b) => b.size - a.size);
+      const maxSize = sorted[0]?.size || 50;
+      const minSize = sorted[sorted.length - 1]?.size || 50;
+      const avgNest = Math.round(computed.reduce((s, x) => s + x.nesting, 0) / computed.length);
+      const hasLowLegalHighEcon = computed.some(x => (x.legalStatus === 'No Legal Protection' || x.legalStatus === 'Legal Grey Zone') && x.econDep >= 40);
+      const hasContract = computed.some(x => x.relationType === 'Marital Contract' || x.legalStatus === 'Restricted Contract');
+      const hasHighControl = computed.some(x => x.controlDesire >= 70);
+
+      let className = 'Fromm\u2019s Expressive Autonomy Enclosure';
+      let topologyBadge = 'Parallel / Lightly Overlapping';
+      let analysis = '';
+
+      if (computed.length === 1) {
+        const single = computed[0];
+        className = single.size > 65 ? 'Aristotle\u2019s High-Status Civic Boundary' : 'Path-Dependent Isolated Cage';
+        topologyBadge = 'Single-Pole Cross-Section';
+        analysis = `Only one character is active: "${single.name}" (Cage Size ${single.size}/100, Material: ${single.material}). Even without direct interpersonal pressure, the individual remains bounded by the legal standing and path dependence of their setting (${single.era}).`;
+      } else if (maxSize - minSize >= 32 && avgNest >= 45) {
+        topologyBadge = `Nested Containment (${computed.length} Tiers)`;
+        if (hasLowLegalHighEcon) {
+          className = 'Toop\u2019s Systemic Vulnerability Cage';
+          analysis = `Grounded in Alison Toop\u2019s framework, this configuration exhibits high intimate knowledge paired with absent or fragile legal protection. Outer actor "${sorted[0].name}" (Size ${sorted[0].size}) envelops inner actor "${sorted[sorted.length - 1].name}" (Size ${sorted[sorted.length - 1].size}) across resources and status, exposing the inner actor to acute exploitation if the tie ruptures.`;
+        } else if (hasContract) {
+          className = 'Sadler\u2019s Socially Constructed Cage';
+          analysis = `Following Brook Sadler\u2019s critique of marriage and institutional construction, stark size disparity is stabilized through contractual legitimacy. The outer enclosure retains broad volitional space, while the inner actor trades mobility for nominal protection.`;
+        } else {
+          className = 'Aristotle\u2019s Unequal Philia Enclosure';
+          analysis = `Reflects Aristotle\u2019s proportional unequal friendship (Nicomachean Ethics, Book VIII): the superior actor supplies macro patronage and social capital, while the subordinate actor returns deference or affective labor, locking in concentric nesting.`;
+        }
+      } else if (hasHighControl) {
+        topologyBadge = 'High-Tension Interlocking Overlap';
+        className = 'Lockhart / Delaney Exclusivity & Objectification Cage';
+        analysis = `Combining Jennifer Ryan Lockhart\u2019s normative potency of exclusivity with Neil Delaney\u2019s properties theory: comparable cage sizes paired with high average nesting (${avgNest}/100) and strong control desire pull boundaries into tight overlap, risking a slide from mutual desire into possessive anxiety.`;
+      } else {
+        topologyBadge = 'Balanced Co-Overlapping';
+        className = 'Fromm\u2019s Expressive Union Enclosure';
+        analysis = `All ${computed.length} characters maintain relatively balanced boundaries (size span ${minSize}\u2013${maxSize}) without extreme economic dependence or legal disenfranchisement. Shared overlap functions as Christopher Bennett\u2019s reading of Fromm: an expressive act of connection rather than a weapon.`;
+      }
+
+      const explicitCount=simRelationships.length;
+      const parentCount=computed.reduce((n,c)=>n+(c.parents||[]).length,0);
+      topologyBadge=`${explicitCount} explicit ties · ${parentCount} containment links`;
+      className=parentCount>0?'User-defined Multi-parent Constraint Graph':'Independent / Unnested Cages';
+      analysis=`This diagram contains ${explicitCount} user-defined relationship(s) and ${parentCount} explicit containment link(s). Relationship edges describe ties; containment links describe structural positioning. No direct relationship or nesting is inferred from social class, legal status, attachment style, or economic dependence. Multiple outer cages can converge on one character; reciprocal ties are shown as interlocking rather than cyclic containment.`;
+      document.getElementById('sim-topology-badge').textContent = topologyBadge;
+      document.getElementById('sim-class-name').textContent = className;
+      document.getElementById('sim-score-pill').innerHTML = `Avg Nesting Depth: <strong class="text-[#8b2635]">${avgNest}/100</strong>`;
+      document.getElementById('sim-analysis-text').textContent = analysis;
+
+      document.getElementById('sim-individual-breakdown').innerHTML = computed.map(c => `
+        <div onclick="selectCharacter('${c.id}')" class="cursor-pointer p-3 rounded-xl bg-[#faf7f2] border ${c.id === selectedSimCharId ? 'border-[#8b2635]' : 'border-[#e5ddd0]'} text-xs space-y-1 transition hover:border-[#8b2635]">
+          <div class="flex items-center gap-1.5 font-bold text-[#1e1b18] truncate">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>
+            <span class="truncate">${c.name}</span>
+          </div>
+          <div class="text-[#575049]">Size: <strong class="text-[#1e1b18]">${c.size}</strong> &middot; Nesting: <strong class="text-[#1e1b18]">${c.nesting}</strong></div>
+          <div class="text-[#575049] truncate">${c.material}</div>
+        </div>
+      `).join('');
+
+      if (simP5) simP5.redraw();
+    }
+
+    function computeCageLayout(computed, canvasW, canvasH) {
+      const cx = canvasW / 2;
+      const cy = canvasH / 2 + 5;
+      const maxDim = Math.min(canvasW - 70, canvasH - 70);
+      const goldenAngle = 2.3999632; // ~137.5 deg in radians for clean multi-character scaling
+
+      return computed.map((c, idx) => {
+        const w = (c.size / 100) * maxDim;
+        const h = w * 0.72;
+        const spread = idx === 0 ? 0 : ((100 - c.nesting) / 100) * (maxDim * 0.28);
+        const angle = idx * goldenAngle;
+        const ox = idx === 0 ? 0 : Math.cos(angle) * spread;
+        const oy = idx === 0 ? 0 : Math.sin(angle) * spread * 0.55 + Math.min(idx * 4, 24);
+        const x = Math.max(10, Math.min(canvasW - w - 10, cx + ox - w / 2));
+        const y = Math.max(10, Math.min(canvasH - h - 10, cy + oy - h / 2));
+        return { c, idx, x, y, w, h };
+      });
+    }
+
+    const simSketch = (p) => {
+      let hitBoxes = [];
+      p.setup = () => {
+        const w = Math.min(620, document.getElementById('p5-sim-container').clientWidth || 540);
+        const canvas = p.createCanvas(w, 400);
+        canvas.parent('p5-sim-container');
+        p.noLoop();
+      };
+      p.windowResized = () => {
+        const container = document.getElementById('p5-sim-container');
+        if (container && container.clientWidth > 100) {
+          p.resizeCanvas(Math.min(620, container.clientWidth), 400);
+          p.redraw();
+        }
+      };
+      p.mousePressed = () => {
+        if (currentPage !== 'sim') return;
+        for (let i = hitBoxes.length - 1; i >= 0; i--) {
+          const b = hitBoxes[i];
+          if (p.mouseX >= b.x && p.mouseX <= b.x + b.w && p.mouseY >= b.y && p.mouseY <= b.y + b.h) {
+            selectedSimCharId = b.id;
+            renderSimUI();
+            break;
+          }
+        }
+      };
+      p.draw = () => {
+        p.clear();
+        hitBoxes = [];
+        const computed = simCharacters.map((c, i) => ({
+          ...c,
+          color: COLORS[i % COLORS.length],
+          ...computeCageMetrics(c)
+        })).sort((a, b) => b.size - a.size);
+
+        const boxes = computeCageLayout(computed, p.width, p.height);
+        boxes.forEach(({ c, idx, x, y, w, h }) => {
+          hitBoxes.push({ id: c.id, x, y, w, h });
+          const isSel = c.id === selectedSimCharId;
+          p.push();
+          p.fill(p.color(c.color + (isSel ? '20' : '0D')));
+          p.stroke(c.color);
+          p.strokeWeight(isSel ? 3.5 : 2);
+          if (c.legalStatus === 'No Legal Protection' || c.legalStatus === 'Legal Grey Zone') {
+            p.drawingContext.setLineDash([7, 5]);
+          } else {
+            p.drawingContext.setLineDash([]);
+          }
+          p.rect(x, y, w, h, 12);
+          p.drawingContext.setLineDash([]);
+
+          p.noStroke();
+          p.fill(c.color);
+          p.textSize(isSel ? 12 : 11);
+          p.textStyle(p.BOLD);
+          const labelY = idx % 2 === 0 ? y + 18 : y + h - 10;
+          p.text(`${c.name} (${c.size})`, x + 10, labelY);
+          p.pop();
+        });
+      };
+    };
+
+    function createFallbackCanvas(containerId, drawFn, clickFn) {
+      const container = document.getElementById(containerId);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.min(600, container.clientWidth || 540);
+      canvas.height = containerId === 'p5-case-container' ? 380 : 400;
+      canvas.className = 'max-w-full h-auto';
+      container.innerHTML = '';
+      container.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      if (clickFn) {
+        canvas.addEventListener('click', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+          const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+          clickFn(mx, my);
+        });
+      }
+      return {
+        redraw: () => drawFn(ctx, canvas.width, canvas.height)
+      };
+    }
+
+    function drawCaseFallback(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+      const data = CASE_STAGES[currentCaseStage];
+      const cx = w / 2, cy = h / 2 + 10;
+      const maxDim = Math.min(w - 60, h - 70);
+      data.cages.forEach((c, idx) => {
+        const rw = (c.size / 100) * maxDim;
+        const rh = rw * 0.72;
+        const x = cx + c.x * (maxDim / 300) - rw / 2;
+        const y = cy + c.y * (maxDim / 300) - rh / 2;
+        ctx.save();
+        ctx.fillStyle = c.stroke + '10';
+        ctx.strokeStyle = c.stroke;
+        ctx.lineWidth = idx === 0 ? 2 : 2.5;
+        ctx.setLineDash(c.dash ? [7, 5] : []);
+        ctx.beginPath();
+        ctx.roundRect(x, y, rw, rh, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = c.stroke;
+        ctx.font = 'bold 11px sans-serif';
+        const ly = c.labelPos === 'top' ? y + 16 : y + rh - 8;
+        ctx.fillText(c.name, x + 10, ly);
+        ctx.restore();
+      });
+    }
+
+    let fallbackHitBoxes = [];
+    function drawSimFallback(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+      fallbackHitBoxes = [];
+      const computed = simCharacters.map((c, i) => ({
+        ...c,
+        color: COLORS[i % COLORS.length],
+        ...computeCageMetrics(c)
+      })).sort((a, b) => b.size - a.size);
+
+      const boxes = computeCageLayout(computed, w, h);
+      boxes.forEach(({ c, idx, x, y, w: rw, h: rh }) => {
+        fallbackHitBoxes.push({ id: c.id, x, y, w: rw, h: rh });
+        const isSel = c.id === selectedSimCharId;
+        ctx.save();
+        ctx.fillStyle = c.color + (isSel ? '20' : '0D');
+        ctx.strokeStyle = c.color;
+        ctx.lineWidth = isSel ? 3.5 : 2;
+        ctx.setLineDash((c.legalStatus === 'No Legal Protection' || c.legalStatus === 'Legal Grey Zone') ? [7, 5] : []);
+        ctx.beginPath();
+        ctx.roundRect(x, y, rw, rh, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = c.color;
+        ctx.font = `bold ${isSel ? 12 : 11}px sans-serif`;
+        ctx.fillText(`${c.name} (${c.size})`, x + 10, idx % 2 === 0 ? y + 18 : y + rh - 10);
+        ctx.restore();
+      });
+    }
+
+    let caseP5, simP5;
+    window.onload = () => {
+      if (typeof p5 !== 'undefined') {
+        caseP5 = new p5(caseSketch);
+        simP5 = new p5(simSketch);
+      } else {
+        caseP5 = createFallbackCanvas('p5-case-container', drawCaseFallback);
+        simP5 = createFallbackCanvas('p5-sim-container', drawSimFallback, (mx, my) => {
+          for (let i = fallbackHitBoxes.length - 1; i >= 0; i--) {
+            const b = fallbackHitBoxes[i];
+            if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) {
+              selectedSimCharId = b.id;
+              renderSimUI();
+              break;
+            }
+          }
+        });
+      }
+      setCaseStage(1);
+      loadPreset('venice');
+    };
+  </script>
+</body>
+</html>
